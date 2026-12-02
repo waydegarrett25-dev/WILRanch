@@ -1,0 +1,51 @@
+const cowboys = [
+ {name:"Cassian Callahan",age:62,role:"Founder & Ranch Manager",home:"Bozeman, Montana",horse:"Ranger",horseDetail:"Dark bay American Quarter Horse",photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85",intro:"Cassian grew up around horses and cattle. After years spent working and travelling, he returned to Montana to build a ranch shaped by hard work, good people and respect for the land.",history:"Raised in a ranching family, Cassian learned early how to care for livestock, mend fences and take responsibility for the people around him. Wild Life Ranch is the place he has chosen to put those lessons into practice.",skills:["Ranch management and livestock operations","Horse handling and trail riding","Country songwriting and guitar","Practical ranch planning"],traits:"Wise, composed, authoritative, protective, independent and quietly humorous.",story:"Cassian is working to build a ranch legacy that can last for generations. Between daily operations and his music, he carries the responsibility of keeping the ranch moving forward.",horseStory:"Ranger is a steady, experienced gelding who knows the ranch trails well. He is calm around familiar hands and happiest with a long ride across open country."},
+ {name:"Wyatt Bennett",age:57,role:"Head Ranch Hand",home:"Sheridan, Wyoming",horse:"Diesel",horseDetail:"Red roan American Quarter Horse",photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=85",intro:"Wyatt has spent most of his life working cattle country. He's the first to arrive when there's work to do and the last to leave a job half-finished.",history:"Wyatt grew up in a family of cattle ranchers. When financial trouble forced his family to sell their property, he began working across the region. Years later, he found a steady home at Wild Life Ranch.",skills:["Cattle herding and ranch sorting","Roping and livestock handling","Fence building and repair","Heavy equipment operation"],traits:"Straightforward, disciplined, loyal, traditional, dry-witted and dependable.",story:"Wyatt hopes to establish a small cattle operation of his own one day. For now, he takes pride in being the person Cassian can count on when the work gets difficult.",horseStory:"Diesel is a strong, sure-footed red roan with plenty of stamina. He responds best to a confident, consistent hand."},
+ {name:"Cole Walker",age:54,role:"Senior Horse Trainer",home:"Cody, Wyoming",horse:"Maverick",horseDetail:"Black American Quarter Horse",photo:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=85",intro:"Cole understands that good horsemanship begins with patience. He is known around the ranch for taking the time to understand an animal before asking anything of it.",history:"Cole began riding as a boy and spent decades learning horse behaviour, groundwork and natural horsemanship. His experience with difficult and inexperienced horses brought him to Cassian's attention.",skills:["Horse training and groundwork","Equine behaviour and communication","Trail riding and conditioning","Rehabilitation of nervous horses"],traits:"Patient, observant, reserved, thoughtful, intelligent and occasionally sarcastic.",story:"Cole is currently working with a young horse that has struggled to trust people. He is determined to earn that trust without rushing the process.",horseStory:"Maverick is an athletic black gelding with a curious nature. He is responsive and energetic, and has formed a close working partnership with Cole."},
+ {name:"Mason Reed",age:60,role:"Equipment & Property Manager",home:"Great Falls, Montana",horse:"Boone",horseDetail:"Golden palomino American Quarter Horse",photo:"https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=1000&q=85",intro:"If a tractor won't start or a gate needs welding, Mason is the man people look for. He can usually find a practical fix before anyone else has finished explaining the problem.",history:"Mason learned mechanical work from his father and spent decades repairing trucks, tractors and agricultural machinery. He joined the ranch to put his skills to work in a place where they matter every day.",skills:["Diesel engine maintenance","Welding and metal fabrication","Tractor and equipment repair","Property maintenance and troubleshooting"],traits:"Practical, witty, resourceful, outspoken, hardworking and easygoing.",story:"Mason is restoring an old pickup that belonged to his father. The project is taking longer than he planned, but he intends to finish it properly.",horseStory:"Boone is a friendly palomino with an easy temperament. He is comfortable around ranch activity and enjoys quiet time near the barn."},
+ {name:"Jesse Brooks",age:52,role:"Land & Wildlife Manager",home:"Missoula, Montana",horse:"Ghost",horseDetail:"Silver-grey American Quarter Horse",photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85",intro:"Jesse knows the back trails, the changing weather and the quiet places where wildlife can be spotted. He feels most at home outdoors.",history:"Jesse grew up exploring western Montana. His years in outdoor property work and conservation-related activities shaped his respect for wildlife and the land.",skills:["Wildlife observation and tracking","Trail navigation and wilderness camping","Pasture and land management","Fishing and basic animal first aid"],traits:"Adventurous, observant, humble, independent, curious and private.",story:"Jesse is mapping lesser-used trails and documenting the wildlife around the property. He wants the ranch to remain a place where working land and healthy natural surroundings can coexist.",horseStory:"Ghost is a calm grey gelding with a sure step on uneven ground. He is a reliable companion on long rides through the ranch's quieter stretches."}
+];
+
+const grid = document.getElementById("cowboyGrid");
+grid.innerHTML = cowboys.map((c,i)=>`<article class="cowboy-card" data-cowboy="${i}" tabindex="0" role="button" aria-label="Read about ${c.name}"><div class="cowboy-photo" style="background-image:url('${c.photo}')"><span class="cowboy-age">${c.age} YEARS OLD</span></div><div class="cowboy-info"><p class="eyebrow">${c.role}</p><h3>${c.name}</h3><p>${c.horse} · ${c.home}</p><span class="card-link">Meet ${c.name.split(" ")[0]} ↗</span></div></article>`).join("");
+
+const profileModal=document.getElementById("profileModal");
+function openProfile(c){
+ document.getElementById("profileImage").style.backgroundImage=`url('${c.photo}')`;
+ document.getElementById("profileBody").innerHTML=`<p class="eyebrow">THE PEOPLE OF WILD LIFE RANCH</p><h2 id="profileName">${c.name}</h2><p class="role">${c.age} · ${c.role} · ${c.home}</p><h3>His story</h3><p>${c.intro}</p><p>${c.history}</p><h3>Skills & abilities</h3><ul>${c.skills.map(s=>`<li>${s}</li>`).join("")}</ul><h3>Personality</h3><p>${c.traits}</p><h3>His horse — ${c.horse}</h3><p><b>${c.horseDetail}.</b> ${c.horseStory}</p><h3>What's happening now</h3><p>${c.story}</p>`;
+ profileModal.classList.add("open");profileModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+grid.addEventListener("click",e=>{const card=e.target.closest("[data-cowboy]");if(card)openProfile(cowboys[Number(card.dataset.cowboy)]);});
+grid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-cowboy]")){e.preventDefault();openProfile(cowboys[Number(e.target.dataset.cowboy)]);}});
+function closeProfile(){profileModal.classList.remove("open");profileModal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.getElementById("closeProfile").addEventListener("click",closeProfile);
+profileModal.addEventListener("click",e=>{if(e.target===profileModal)closeProfile();});
+
+const authModal=document.getElementById("authModal");
+let authMode="signup";
+function setAuthMode(mode){
+ authMode=mode;document.getElementById("authTitle").textContent=mode==="signup"?"Join the ranch.":"Welcome back.";
+ document.getElementById("authDescription").textContent=mode==="signup"?"Create an account to make your own place in the community.":"Sign in to continue to The Outpost.";
+ document.getElementById("nameField").style.display=mode==="signup"?"block":"none";
+ document.getElementById("authSubmit").textContent=mode==="signup"?"Create account":"Log in";
+ document.getElementById("password").autocomplete=mode==="signup"?"new-password":"current-password";
+ document.querySelectorAll("[data-auth-tab]").forEach(b=>b.classList.toggle("active",b.dataset.authTab===mode));
+ document.getElementById("formMessage").textContent="";
+}
+function openAuth(mode){setAuthMode(mode);authModal.classList.add("open");authModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closeAuth(){authModal.classList.remove("open");authModal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.querySelectorAll("[data-open-auth]").forEach(b=>b.addEventListener("click",()=>openAuth(b.dataset.openAuth)));
+document.querySelectorAll("[data-auth-tab]").forEach(b=>b.addEventListener("click",()=>setAuthMode(b.dataset.authTab)));
+document.getElementById("closeAuth").addEventListener("click",closeAuth);
+authModal.addEventListener("click",e=>{if(e.target===authModal)closeAuth();});
+document.getElementById("authForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const message=document.getElementById("formMessage");
+ message.textContent="This is a visual preview only. Connect Supabase Auth to securely create and manage member accounts.";
+ message.style.color="#8a6032";
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeProfile();}});
+const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
+toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
+document.getElementById("year").textContent=new Date().getFullYear();
